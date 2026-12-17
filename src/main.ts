@@ -3,6 +3,9 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
 import { projects, type Category, type Project } from './projects';
+import { splitFlap } from './splitFlap';
+import { destinations } from './destinations';
+import { createPassport } from './passport';
 
 // Three-letter text for each category stamp
 const stampLabels: Record<Category, string> = {
@@ -79,4 +82,36 @@ function selectTrip(button: HTMLButtonElement, project: Project): void {
 }
 
 showTrips();
+// Departure board: plays when the page loads, and again each time the hero scrolls back into view
+const playBoard = [...document.querySelectorAll<HTMLElement>('.split-flap')].map(splitFlap);
+const boardObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) playBoard.forEach((play) => play());
+});
+boardObserver.observe(document.querySelector('.board')!);
 document.querySelector('#year')!.textContent = String(new Date().getFullYear());
+
+
+// Passport: the countries go on the stamp pages, 7 stamps per page
+const STAMPS_PER_PAGE = 7;
+document.querySelectorAll<HTMLElement>('.stamp-page').forEach((page, pageIndex) => {
+  const heading = document.createElement('p');
+  heading.className = 'page-heading';
+  heading.textContent = 'Stamps';
+
+  const list = document.createElement('ul');
+  list.className = 'stamp-list';
+  const start = pageIndex * STAMPS_PER_PAGE;
+  for (const destination of destinations.slice(start, start + STAMPS_PER_PAGE)) {
+    const stamp = document.createElement('span');
+    stamp.className = destination.pending ? 'stamp stamp-pending' : 'stamp';
+    stamp.textContent = destination.code;
+
+    const item = document.createElement('li');
+    item.append(stamp, ` ${destination.name}`);
+    list.append(item);
+  }
+
+  page.replaceChildren(heading, list);
+});
+
+createPassport(document.querySelector('.passport-wrap')!);

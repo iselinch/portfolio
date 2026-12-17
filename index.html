@@ -3,34 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Iselin – fullstack developer. Projects, about me and contact." />
-    <title>Iselin – Fullstack Developer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Iselin Chantelle Holt – web developer. Projects, about me and contact." />
+    <title>Iselin Chantelle Holt – Web Developer</title>
   </head>
   <body>
     <header>
-      <nav>
-        <a href="#departures">Departures</a>
-        <a href="#destinations">Projects</a>
-        <a href="#route">About</a>
-        <a href="#training-log">Training log</a>
-        <a href="#contact">Contact</a>
+      <!-- Initials as a small passport stamp, links back to the front page -->
+      <a class="logo stamp" href="/" aria-label="Iselin Chantelle Holt, front page">ICH</a>
+      <nav aria-label="Main">
+        <a href="/#destinations">Projects</a>
+        <a href="/#passport">Skills</a>
+        <a href="/about">About</a>
+        <a href="/#contact">Contact</a>
+        <a href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
       </nav>
     </header>
 
     <main>
-      <!-- 00 Hero: the split-flap board comes in step 4 -->
+      <!-- 00 Hero: a departure board. src/splitFlap.ts turns the text into flipping letters. -->
       <section id="departures">
-        <p class="section-number">00</p>
-        <h1>Iselin</h1>
-        <p class="subtitle">Fullstack Developer</p>
-        <a class="badge" href="#contact">Boarding: ready for new adventures</a>
+        <div class="board">
+          <p class="board-label">Arrivals</p>
+          <h1 class="split-flap">Iselin Chantelle Holt</h1>
+          <p class="split-flap subtitle">Web Developer</p>
+        </div>
+        <!-- Looks like a small ticket: label, perforation, text -->
+        <a class="ticket" href="#contact">
+          <span class="ticket-label"><span class="status-light"></span>Departures</span>
+          <span class="ticket-text">Ready for new adventures →</span>
+        </a>
       </section>
 
       <!-- 01 Projects: the menu and card are rendered from src/projects.ts by src/main.ts -->
       <section id="destinations">
-        <p class="section-number">01</p>
-        <h2>Destinations</h2>
-        <p class="subtitle">Projects</p>
+        <h2>Destinations: Projects</h2>
         <!-- Side menu with all trips, and the selected trip's boarding card next to it -->
         <div class="trips">
           <nav class="trip-menu" aria-label="Past trips">
@@ -56,43 +63,180 @@
         </div>
       </section>
 
-      <!-- 02 About me -->
-      <section id="route">
-        <p class="section-number">02</p>
-        <h2>The Route</h2>
-        <p class="subtitle">About me</p>
-        <ol class="route">
-          <li>Communication</li>
-          <li>Web development, NTNU Gjøvik</li>
-          <li>Internship, Dialecta</li>
-          <li>?</li>
-        </ol>
+      <!-- Passport: a booklet you can flip through. src/passport.ts shows one spread at a time. -->
+      <section id="passport">
+        <h2>Passport: Skills &amp; Countries</h2>
+
+        <div class="passport-wrap">
+          <!-- Closed it shows the cover. Open it shows two pages side by side (a spread). -->
+          <div class="passport-book">
+            <div class="passport-spread passport-cover" id="cover">
+              <p class="cover-title">Passport</p>
+              <span class="cover-emblem" aria-hidden="true">✈</span>
+              <p class="cover-name">Iselin Chantelle Holt</p>
+            </div>
+
+            <div class="passport-spread">
+              <div class="passport-page" id="holder">
+                <p class="page-heading">Holder</p>
+                <div class="holder">
+                  <span class="holder-photo" aria-hidden="true">ICH</span>
+                  <dl class="holder-data">
+                    <dt>Surname</dt>
+                    <dd>Holt</dd>
+                    <dt>Given names</dt>
+                    <dd>Iselin Chantelle</dd>
+                    <dt>Nationality</dt>
+                    <dd>Norwegian</dd>
+                    <dt>Profession</dt>
+                    <dd>Web developer</dd>
+                    <dt>Education</dt>
+                    <dd>Web development, NTNU Gjøvik (2027)</dd>
+                    <dt>Languages</dt>
+                    <dd>Norwegian, English</dd>
+                  </dl>
+                </div>
+                <!-- The machine-readable lines at the bottom of a real passport, just for fun -->
+                <p class="mrz" aria-hidden="true">P&lt;NORHOLT&lt;&lt;ISELIN&lt;CHANTELLE&lt;&lt;&lt;&lt;&lt;&lt;<br />WEBDEVELOPER&lt;&lt;READY&lt;FOR&lt;NEW&lt;ADVENTURES</p>
+              </div>
+              <div class="passport-page" id="visas">
+                <p class="page-heading">Visas</p>
+                <div class="visa">
+                  <p class="visa-type">Visa · Frontend <span>Multiple entries</span></p>
+                  <ul class="visa-list">
+                    <li>HTML</li>
+                    <li>CSS / SCSS</li>
+                    <li>JavaScript</li>
+                    <li>TypeScript</li>
+                    <li>React</li>
+                    <li>React Native</li>
+                    <li>Vite</li>
+                  </ul>
+                </div>
+                <div class="visa">
+                  <p class="visa-type">Visa · Backend <span>Multiple entries</span></p>
+                  <ul class="visa-list">
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>MongoDB</li>
+                    <li>SQLite</li>
+                    <li>PHP</li>
+                    <li>MQTT</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="passport-spread">
+              <div class="passport-page">
+                <p class="page-heading">Visas</p>
+                <div class="visa">
+                  <p class="visa-type">Visa · Tools <span>Multiple entries</span></p>
+                  <ul class="visa-list">
+                    <li>Git &amp; GitHub</li>
+                    <li>GitHub Actions</li>
+                    <li>Docker</li>
+                    <li>Vercel</li>
+                    <li>WordPress</li>
+                    <li>Sanity</li>
+                    <li>Bash</li>
+                  </ul>
+                </div>
+              </div>
+              <!-- src/main.ts fills the stamp pages with the countries from src/destinations.ts -->
+              <div class="passport-page stamp-page" id="stamps"></div>
+            </div>
+
+            <div class="passport-spread">
+              <div class="passport-page stamp-page"></div>
+              <div class="passport-page">
+                <p class="page-heading">Observations</p>
+                <p class="observation">Next stamp: your team?</p>
+                <a class="ticket" href="#contact">
+                  <span class="ticket-label">Contact</span>
+                  <span class="ticket-text">Book your next trip →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="passport-controls">
+            <button type="button" class="passport-prev" aria-label="Previous pages">←</button>
+            <span class="passport-counter" aria-live="polite"></span>
+            <button type="button" class="passport-next" aria-label="Next pages">→</button>
+          </div>
+
+          <!-- Contents: jump straight to a page -->
+          <nav class="passport-contents" aria-label="Passport pages">
+            <button type="button" data-goto="holder">Holder</button>
+            <button type="button" data-goto="visas">Visas – tech skills</button>
+            <button type="button" data-goto="stamps">Stamps – countries</button>
+          </nav>
+        </div>
       </section>
 
-      <!-- 03 Training log -->
-      <section id="training-log">
-        <p class="section-number">03</p>
-        <h2>Training Log</h2>
-        <p class="subtitle">Fun facts</p>
-        <p>3 workouts a week – also when travelling.</p>
-      </section>
-
-      <!-- 05 Contact (04 Sport is spread around the page, not its own section) -->
       <section id="contact">
-        <p class="section-number">05</p>
-        <h2>Book Your Next Trip</h2>
-        <p class="subtitle">Contact</p>
-        <p>Next destination: your team?</p>
-        <ul>
-          <li><a href="mailto:TODO">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/TODO">LinkedIn</a></li>
-          <li><a href="https://github.com/iselinch">GitHub</a></li>
-        </ul>
+        <h2>Book Your Next Trip: Contact</h2>
+
+        <!-- A big boarding pass: trip details and contact links on the left, CV on the tear-off stub -->
+        <div class="pass">
+          <div class="pass-main">
+            <p class="pass-top">Boarding pass <span>Flight HOLT 2027</span></p>
+
+            <dl class="pass-fields">
+              <div>
+                <dt>Passenger</dt>
+                <dd>Iselin Chantelle Holt</dd>
+              </div>
+              <div>
+                <dt>Destination</dt>
+                <dd>Your team</dd>
+              </div>
+              <div>
+                <dt>Seat</dt>
+                <dd>Web developer</dd>
+              </div>
+              <div>
+                <dt>Departure</dt>
+                <dd>Summer 2027</dd>
+              </div>
+            </dl>
+
+            <p class="pass-heading">Gates</p>
+            <ul class="gates">
+              <li>
+                <a href="mailto:iselin.chantelle@gmail.com">
+                  <span class="gate-label">Gate A · Email</span>
+                  <span class="gate-value">iselin.chantelle@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/iselin-chantelle-holt-b031316a/">
+                  <span class="gate-label">Gate B · LinkedIn</span>
+                  <span class="gate-value">linkedin.com/in/iselin-chantelle-holt</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/iselinch">
+                  <span class="gate-label">Gate C · GitHub</span>
+                  <span class="gate-value">github.com/iselinch</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- The PDF lives in public/, Vite copies it to the site as it is -->
+          <a class="pass-stub" href="/cv-iselin-chantelle-holt.pdf" download>
+            <span class="pass-heading">Carry-on</span>
+            <span class="pass-cv">Download my CV ↓</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </a>
+        </div>
       </section>
     </main>
 
     <footer>
-      <p>© <span id="year"></span> Iselin</p>
+      <p>© <span id="year"></span> Iselin Chantelle Holt</p>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

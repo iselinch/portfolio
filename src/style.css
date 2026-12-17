@@ -31,7 +31,8 @@ body {
 /* Backgrounds go edge to edge, while the content stays in a 60rem column in the middle */
 header,
 section,
-footer {
+footer,
+.off-duty {
   padding-inline: max(1.5rem, (100% - 60rem) / 2);
 }
 
@@ -41,26 +42,226 @@ section {
 
 /* The top of the page is dark, like a departure hall at night */
 header,
-#departures {
+#departures,
+#contact {
   background: var(--color-dark);
   color: var(--color-bg);
 }
 
-header {
-  padding-block: 1rem;
+/* Hero: fills the screen below the menu, with the board in the middle */
+#departures .ticket {
+  align-self: center; /* centred under the board */
+  color: var(--color-dark); /* beats the orange link colour in the hero */
 }
 
-header a,
+#departures {
+  min-height: calc(100svh - 3.5rem); /* svh = screen height, also correct on mobile */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Top menu: stays at the top while you scroll */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 3.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid #4a4342;
+}
+
+header nav {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto; /* on small phones the links can be swiped sideways */
+}
+
+header nav a {
+  padding-block: 0.25rem;
+  border-bottom: 2px solid transparent;
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header nav a:hover,
+header nav a[aria-current='page'] {
+  color: var(--color-accent-light);
+  border-bottom-color: var(--color-accent-light);
+}
+
+@media (max-width: 30rem) {
+  header nav {
+    gap: 0.9rem;
+  }
+
+  header nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Logo uses the stamp style, but on the dark background */
+header .logo {
+  min-width: 0;
+  border-color: var(--color-accent-light);
+  color: var(--color-accent-light);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* Jumping to a section should not hide its heading behind the sticky menu */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 #departures a {
   color: var(--color-accent-light);
 }
 
-#departures h1 {
+/* Departure board */
+.board {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2.5rem);
+  background: #1c1615; /* a little darker than the hero, like the board's frame */
+  border-radius: 0.5rem;
+}
+
+.board-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-line);
+}
+
+.split-flap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 0.6em; /* small gap between rows, bigger gap between words */
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: bold;
+}
+
+h1.split-flap {
+  font-size: clamp(1.5rem, 5.5vw, 3.5rem);
   color: var(--color-accent-light);
 }
 
-.section-number {
+p.split-flap {
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  color: var(--color-surface);
+}
+
+/* One letter tile, with a thin line through the middle where the flap folds */
+.flap {
+  display: inline-block;
+  width: 1.1ch;
+  padding: 0.05em 0.15em;
+  text-align: center;
+  background: linear-gradient(#2d2322 0 49%, #120e0d 49% 51%, #2d2322 51%);
+  border-radius: 0.12em;
+  line-height: 1.2;
+}
+
+.flap-word {
+  display: inline-flex;
+  gap: 0.15em;
+}
+
+/* Ticket-shaped link under the board */
+.ticket {
+  display: inline-flex;
+  align-items: stretch;
+  margin-top: 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent-light);
+  color: var(--color-dark);
   font-family: var(--font-mono);
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s;
+}
+
+.ticket:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.ticket-label,
+.ticket-text {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+}
+
+.ticket-label {
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  border-right: 2px dashed var(--color-dark); /* the perforated line on a ticket */
+}
+
+.ticket-text {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+/* Blinking light, like the "boarding" lamp at the gate */
+.status-light {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-dark);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+/* Narrow phones: tighter ticket so the text fits on fewer lines */
+@media (max-width: 30rem) {
+  .ticket-label,
+  .ticket-text {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .ticket-label {
+    font-size: 0.75rem;
+  }
+
+  .ticket-text {
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-light {
+    animation: none;
+  }
 }
 
 /* Projects: side menu on the left, boarding card on the right. Stacked on small screens. */
@@ -199,3 +400,856 @@ header a,
   padding: 1.5rem;
 }
 
+
+/* The Route: made-up globe on the left, the stops as a vertical list on the right */
+.route-wrap {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin: 2rem 0 3rem;
+}
+
+@media (min-width: 48rem) {
+  .route-wrap {
+    grid-template-columns: minmax(0, 26rem) 1fr;
+  }
+}
+
+.route-globe {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.globe-sphere {
+  fill: var(--color-dark);
+}
+
+.globe-lines {
+  fill: none;
+  stroke: rgba(217, 231, 231, 0.12);
+}
+
+.route-leg {
+  fill: none;
+  stroke: var(--color-decor);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+
+.route-dot {
+  fill: var(--color-dark);
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+
+.route-dot.is-visited {
+  fill: var(--color-bg);
+}
+
+.route-dot.is-pending {
+  stroke-dasharray: 3 3;
+}
+
+.route-plane {
+  fill: var(--color-accent-light);
+  font-size: 26px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* The list: a line down the left with a dot per stop */
+.route {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px dashed var(--color-decor);
+}
+
+.route li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0 0.6rem 1.5rem;
+}
+
+.route li::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: -0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.route li.is-current::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(232, 116, 59, 0.3);
+}
+
+.route li.is-current .route-stop {
+  color: var(--color-accent);
+}
+
+.route-stop {
+  font-weight: bold;
+}
+
+.route-note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* About page: a short text about me at the top */
+#about {
+  padding-top: 4rem;
+}
+
+#about h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Text on the left, my photo on the right. On small screens the photo goes on top. */
+.about-wrap {
+  display: grid;
+  grid-template-columns: 1fr 16rem;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 45rem) {
+  .about-wrap {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-photo {
+    order: -1;
+    max-width: 14rem;
+    margin-top: 1rem;
+  }
+}
+
+.about-photo {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.25rem rgba(45, 35, 34, 0.18);
+  transform: rotate(3deg);
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--color-line);
+}
+
+.about-photo figcaption {
+  padding: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.about-text {
+  max-width: 40rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Passport: closed it is just the cover, open it is two pages side by side */
+.passport-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.passport-book {
+  display: flex;
+  width: 100%;
+  max-width: 24rem; /* closed: one page wide */
+  min-height: 32rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 0.6rem solid var(--color-dark); /* the spine */
+  border-radius: 0.3rem 1rem 1rem 0.3rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(45, 35, 34, 0.15);
+  transition: max-width 0.4s ease-out;
+}
+
+.passport-book.is-open {
+  max-width: 50rem; /* open: two pages wide */
+  border-left-width: 1px;
+  border-radius: 1rem;
+}
+
+.passport-spread {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* display: grid above would otherwise show the hidden spreads */
+.passport-spread[hidden] {
+  display: none;
+}
+
+.passport-page {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+/* A soft shadow on both sides of the fold in the middle */
+.passport-page:first-child {
+  background: linear-gradient(to left, rgba(45, 35, 34, 0.12), transparent 2rem);
+}
+
+.passport-page:last-child {
+  background: linear-gradient(to right, rgba(45, 35, 34, 0.12), transparent 2rem);
+  transform-origin: left center;
+  animation: page-turn 0.4s ease-out;
+}
+
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: perspective(60rem) rotateY(-50deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-book {
+    transition: none;
+  }
+
+  .passport-page:last-child {
+    animation: none;
+  }
+}
+
+/* Small screens: the two pages go on top of each other, with the fold between them */
+@media (max-width: 45rem) {
+  .passport-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .passport-page:first-child,
+  .passport-page:last-child {
+    background: none;
+  }
+
+  .passport-page:first-child {
+    border-bottom: 1px dashed var(--color-line);
+  }
+}
+
+.page-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+/* Cover: dark with gold-ish text, like a real passport */
+.passport-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--color-dark);
+  color: var(--color-accent-light);
+  text-align: center;
+}
+
+.cover-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.cover-emblem {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border: 3px double var(--color-accent-light);
+  border-radius: 50%;
+  font-size: 2.5rem;
+}
+
+.cover-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Holder page: photo box and personal data */
+.holder {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1.25rem;
+}
+
+.holder-photo {
+  display: grid;
+  place-items: center;
+  height: 6.5rem;
+  border-radius: 0.3rem;
+  background: var(--color-dark);
+  color: var(--color-accent-light);
+  font-family: var(--font-mono);
+  font-weight: bold;
+}
+
+.holder-data {
+  margin: 0;
+}
+
+.holder-data dt {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.holder-data dd {
+  margin: 0 0 0.6rem;
+  font-weight: bold;
+}
+
+.mrz {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+}
+
+/* Visas: one sticker per group of technologies */
+.visa {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: repeating-linear-gradient(45deg, var(--color-surface) 0 6px, var(--color-bg) 6px 12px);
+}
+
+.visa-type {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  white-space: nowrap;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.visa-type span {
+  font-weight: normal;
+  color: var(--color-text-muted);
+}
+
+.visa-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.visa-list li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+/* Stamp pages: bigger stamps, a little crooked */
+.stamp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stamp-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.stamp-list .stamp {
+  min-width: 3.5rem;
+  font-size: 0.8rem;
+}
+
+.stamp-list li:nth-child(3n + 1) .stamp {
+  border-radius: 999px;
+  transform: rotate(4deg);
+}
+
+.stamp-list li:nth-child(3n + 2) .stamp {
+  transform: rotate(-3deg);
+}
+
+/* A trip that is booked but has not happened yet */
+.stamp-list .stamp-pending {
+  border-style: dashed;
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+/* Arrows and page number at the bottom of the booklet */
+.passport-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.passport-controls button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-dark);
+  color: var(--color-bg);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.passport-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.passport-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.passport-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.observation {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+}
+
+.passport-contents button {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.passport-contents button:hover {
+  border-color: var(--color-accent);
+}
+
+/* Sport and photos: two columns that stack on small screens */
+.off-duty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 0 2.5rem;
+}
+
+/* The wrapper already has the side padding. Each section is a column,
+   and its box grows so both boxes end at the same height. */
+.off-duty section {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 0;
+}
+
+.off-duty .screen,
+.off-duty .album {
+  flex: 1;
+}
+
+/* Training log: a page from a training notebook with ruled lines */
+.logbook {
+  max-width: 44rem;
+  overflow-x: auto; /* the table can be swiped sideways on small phones */
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-accent-light); /* margin line */
+  border-radius: 0.5rem;
+}
+
+.logbook table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.logbook caption {
+  padding-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+.logbook th,
+.logbook td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.logbook th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.logbook td:first-child {
+  font-weight: bold;
+}
+
+/* Results in the board font */
+.logbook td:nth-child(2) {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.log-pr {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  transform: rotate(-4deg);
+}
+
+/* In-flight entertainment: a dark seat-back screen with sports as channels */
+.screen {
+  padding: 1.25rem;
+  background: var(--color-dark);
+  color: var(--color-bg);
+  border: 0.5rem solid var(--color-text-muted);
+  border-radius: 1.25rem;
+}
+
+.screen-bar {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.screen-bar span {
+  color: var(--color-accent-light);
+}
+
+.channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.channels li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0 1rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--color-text-muted);
+}
+
+.channel-number {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  color: var(--color-accent-light);
+}
+
+.channel-name {
+  font-weight: bold;
+}
+
+.channel-info {
+  font-size: 0.9rem;
+  color: var(--color-line);
+}
+
+/* Photo album: polaroids in a 2 × 2 grid, a little crooked */
+.album {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-content: center;
+}
+
+.album li {
+  padding: 0.6rem 0.6rem 0;
+  background: var(--color-surface);
+  box-shadow: 0 0.4rem 1rem rgba(45, 35, 34, 0.15);
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+
+.album li:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.album li:hover {
+  transform: rotate(0) scale(1.03);
+}
+
+.album img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1; /* square, like a polaroid */
+  object-fit: cover; /* crop instead of stretching */
+  background: var(--color-line);
+}
+
+.album p {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album li {
+    transition: none;
+  }
+}
+
+/* Contact: a big boarding pass on the dark background */
+#contact h2 {
+  color: var(--color-surface);
+}
+
+.pass {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  max-width: 50rem;
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: var(--color-dark);
+}
+
+.pass-main {
+  padding: 1.5rem;
+  background: var(--color-surface);
+}
+
+.pass-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -1.5rem -1.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.pass-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.pass-fields dt,
+.pass-heading,
+.gate-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.pass-fields dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.pass-heading {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.gates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.gates a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  color: var(--color-dark);
+  text-decoration: none;
+}
+
+.gates a:hover {
+  border-color: var(--color-accent);
+}
+
+.gate-value {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* The tear-off part: dashed line on the left, with two half circles cut out at the ends */
+.pass-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-left: 2px dashed var(--color-dark);
+  background: var(--color-accent-light);
+  color: var(--color-dark);
+  text-decoration: none;
+}
+
+.pass-stub::before,
+.pass-stub::after {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-dark);
+}
+
+.pass-stub::before {
+  top: -0.75rem;
+}
+
+.pass-stub::after {
+  bottom: -0.75rem;
+}
+
+.pass-stub .pass-heading {
+  color: var(--color-dark);
+}
+
+.pass-cv {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.pass-stub:hover .pass-cv {
+  text-decoration: underline;
+}
+
+/* Stripes of different widths that look like a barcode */
+.barcode {
+  height: 3.5rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-dark) 0 2px,
+    transparent 2px 5px,
+    var(--color-dark) 5px 9px,
+    transparent 9px 11px
+  );
+}
+
+/* Small screens: the stub goes under the main part, with the dashed line on top */
+@media (max-width: 40rem) {
+  .pass {
+    grid-template-columns: 1fr;
+  }
+
+  .pass-stub {
+    border-left: none;
+    border-top: 2px dashed var(--color-dark);
+  }
+
+  .pass-stub::before,
+  .pass-stub::after {
+    top: -0.75rem;
+    bottom: auto;
+  }
+
+  .pass-stub::before {
+    left: -0.75rem;
+  }
+
+  .pass-stub::after {
+    left: auto;
+    right: -0.75rem;
+  }
+}
+
+/* Footer */
+footer {
+  padding-block: 2rem;
+  background: var(--color-dark);
+  color: var(--color-line);
+  font-size: 0.875rem;
+}

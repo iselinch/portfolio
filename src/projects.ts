@@ -28,7 +28,7 @@ export const projects: Project[] = [
     baggage: ['MongoDB', 'Express', 'React', 'Node.js'],
   },
   {
-    title: 'Ruff Rest – Web of Things',
+    title: 'Ruff Rest',
     stamp: 'WOT',
     category: 'school',
     year: 2026,
