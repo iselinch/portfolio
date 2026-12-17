@@ -5,6 +5,7 @@ export type Category = 'school' | 'volunteer' | 'personal';
 
 export interface Project {
   title: string;
+  stamp: string; // 3-letter code shown in the passport stamp, like an airport code
   category: Category;
   year: number;
   from: string; // the problem
@@ -18,6 +19,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Spanish Poker Dice',
+    stamp: 'SPD',
     category: 'school',
     year: 2026,
     from: 'Online dice games are easy to cheat when the dice are rolled in the browser',
@@ -27,6 +29,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Ruff Rest – Web of Things',
+    stamp: 'WOT',
     category: 'school',
     year: 2026,
     from: 'Dogs with separation anxiety need home-alone training, but you can’t see how they cope while you’re away',
@@ -37,6 +40,7 @@ export const projects: Project[] = [
   },
   {
     title: 'HCAI Lab',
+    stamp: 'HCA',
     category: 'school',
     year: 2026,
     from: 'The Human-Centered AI Lab at NTNU Gjøvik needed one place for equipment, seminars and research',
@@ -45,7 +49,30 @@ export const projects: Project[] = [
     baggage: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Docker', 'GitHub Actions'],
   },
   {
+    title: 'Gjøvik Technology Racing',
+    stamp: 'GTR',
+    category: 'volunteer',
+    year: 2025,
+    from: 'The student racing team needed a website to present the team, its car and its sponsors',
+    to: 'A website showing the Aeroswan One (built for Shell Eco-marathon 2026), the team members, sponsors and partners',
+    crew: 'Web development lead',
+    baggage: ['HTML', 'SCSS', 'JavaScript', 'PHP'],
+    liveUrl: 'https://www.gjoviktech.no',
+  },
+  {
+    title: 'Darling Student Association',
+    stamp: 'DRL',
+    category: 'volunteer',
+    year: 2026,
+    from: 'Design students and businesses needed one place to find Darling’s events and services',
+    to: 'A website for the student association for Design students at NTNU Gjøvik',
+    crew: 'Member of the web development team',
+    baggage: ['HTML', 'SCSS', 'React', 'Sanity'],
+    liveUrl: 'https://www.darlinglinjeforening.no',
+  },
+  {
     title: 'Discord Moderation Bot',
+    stamp: 'BOT',
     category: 'personal',
     year: 2026,
     from: 'Keeping a Discord server friendly without a moderator watching the chat all the time',

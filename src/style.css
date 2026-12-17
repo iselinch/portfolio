@@ -1,35 +1,201 @@
-/* Bare minimum for now. Colours, fonts and the travel look come in step 4. */
+/* Global styles. Colours live in the variables below, so the theme can be changed in one place. */
 :root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* "Modern Airport" palette. Contrast checked against WCAG AA (4.5:1 for text). */
+  --color-bg: #d9e7e7; /* page background (Cold Soft Blue) */
+  --color-surface: #f4f8f8; /* cards, like paper boarding passes (lighter Cold Soft Blue) */
+  --color-line: #a4bec2; /* borders and dividers only, too light for text (Clear Vista) */
+  --color-decor: #7c9299; /* icons and decoration only, too light for text (Silent Tide) */
+  --color-text-muted: #4a4342; /* secondary text (Phantom Mist) */
+  --color-text: #2d2322; /* main text (Gold Black) */
+  --color-dark: #2d2322; /* dark hero / departure board background */
+  --color-accent: #a53f17; /* links and buttons: the orange guide line in the photo */
+  --color-accent-light: #e8743b; /* orange on dark backgrounds */
+
+  --font-main: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+  font-family: var(--font-main);
   line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-accent);
 }
 
 body {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 1rem;
+  margin: 0;
+}
+
+/* Backgrounds go edge to edge, while the content stays in a 60rem column in the middle */
+header,
+section,
+footer {
+  padding-inline: max(1.5rem, (100% - 60rem) / 2);
 }
 
 section {
-  padding: 3rem 0;
+  padding-block: 3rem;
+}
+
+/* The top of the page is dark, like a departure hall at night */
+header,
+#departures {
+  background: var(--color-dark);
+  color: var(--color-bg);
+}
+
+header {
+  padding-block: 1rem;
+}
+
+header a,
+#departures a {
+  color: var(--color-accent-light);
+}
+
+#departures h1 {
+  color: var(--color-accent-light);
 }
 
 .section-number {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
-#project-list {
+/* Projects: side menu on the left, boarding card on the right. Stacked on small screens. */
+.trips {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .trips {
+    grid-template-columns: 18rem 1fr;
+    align-items: start;
+  }
+}
+
+.trip-menu h3 {
+  margin-top: 0;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+#trip-list {
   list-style: none;
   padding: 0;
-  display: grid;
-  gap: 1rem;
+  margin: 0;
+}
+
+#trip-list button {
+  display: flex; /* keeps a long title aligned next to its number */
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+#trip-list button {
+  align-items: center;
+}
+
+/* Passport stamp: ink-coloured border, slightly crooked like a real stamp.
+   Each category has its own shape so they are easy to tell apart. */
+.stamp {
+  flex-shrink: 0;
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0.05rem 0.3rem;
+  border: 3px double var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: rotate(-5deg);
+}
+
+.stamp-school {
+  border-radius: 0.2rem; /* square corners */
+}
+
+.stamp-volunteer {
+  border-radius: 999px; /* round ends */
+  transform: rotate(4deg);
+}
+
+.stamp-personal {
+  border-style: dashed; /* dashed edge */
+  border-width: 2px;
+  color: var(--color-text-muted);
+  border-color: var(--color-text-muted);
+  transform: rotate(-2deg);
+}
+
+.stamp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.stamp-legend div {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stamp-legend dd {
+  margin: 0;
+}
+
+/* Smaller stamps in the legend */
+.stamp-legend .stamp {
+  min-width: 0;
+  font-size: 0.6rem;
+  border-width: 2px;
+}
+
+.stamp-large {
+  float: right;
+  min-width: 0;
+  padding: 0.4rem 0.8rem;
+  border-style: double;
+  border-width: 3px;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  border-radius: 50%;
+  font-size: 1rem;
+  transform: rotate(-12deg);
+}
+
+#trip-list button:hover {
+  background: var(--color-surface);
+}
+
+#trip-list button[aria-current='true'] {
+  border-left-color: var(--color-accent);
+  background: var(--color-surface);
+  font-weight: bold;
 }
 
 .boarding-card {
-  border: 1px solid currentColor;
-  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: 1.5rem;
 }
 
-[aria-pressed='true'] {
-  font-weight: bold;
-}
