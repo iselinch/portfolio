@@ -6,6 +6,7 @@ docs/
 # Avhengigheter og bygg
 node_modules/
 dist/
+.vercel/
 
 # Miljøvariabler
 .env
