@@ -1,0 +1,35 @@
+# Builds the site and publishes it to Vercel every time something is pushed to main.
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Secrets are stored in GitHub (Settings → Secrets and variables → Actions), never in the code
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      # 1. Get the code from the repo
+      - uses: actions/checkout@v7
+
+      # 2. Install Node.js (same major version as Vercel uses)
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      # 3. Install exactly what is in package-lock.json, then build.
+      #    If TypeScript finds an error, the workflow stops here and nothing is published.
+      - run: npm ci
+      - run: npm run build
+
+      # 4. Publish to Vercel with the Vercel CLI
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production
+      - run: vercel build --prod
+      - run: vercel deploy --prebuilt --prod
