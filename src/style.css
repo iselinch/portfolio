@@ -1,0 +1,35 @@
+/* Bare minimum for now. Colours, fonts and the travel look come in step 4. */
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  padding: 3rem 0;
+}
+
+.section-number {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+#project-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.boarding-card {
+  border: 1px solid currentColor;
+  padding: 1rem;
+}
+
+[aria-pressed='true'] {
+  font-weight: bold;
+}

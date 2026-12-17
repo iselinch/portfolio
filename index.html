@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Iselin – fullstack developer. Projects, about me and contact." />
+    <title>Iselin – Fullstack Developer</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#departures">Departures</a>
+        <a href="#destinations">Projects</a>
+        <a href="#route">About</a>
+        <a href="#training-log">Training log</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 00 Hero: the split-flap board comes in step 4 -->
+      <section id="departures">
+        <p class="section-number">00</p>
+        <h1>Iselin</h1>
+        <p class="subtitle">Fullstack Developer</p>
+        <a class="badge" href="#contact">Boarding: ready for new adventures</a>
+      </section>
+
+      <!-- 01 Projects: cards are rendered from src/projects.ts by src/main.ts -->
+      <section id="destinations">
+        <p class="section-number">01</p>
+        <h2>Destinations</h2>
+        <p class="subtitle">Projects</p>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="school" aria-pressed="false">School</button>
+          <button type="button" data-filter="volunteer" aria-pressed="false">Volunteer</button>
+          <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+        </div>
+        <ul id="project-list"></ul>
+      </section>
+
+      <!-- 02 About me -->
+      <section id="route">
+        <p class="section-number">02</p>
+        <h2>The Route</h2>
+        <p class="subtitle">About me</p>
+        <ol class="route">
+          <li>Communication</li>
+          <li>Web development, NTNU Gjøvik</li>
+          <li>Internship, Dialecta</li>
+          <li>?</li>
+        </ol>
+      </section>
+
+      <!-- 03 Training log -->
+      <section id="training-log">
+        <p class="section-number">03</p>
+        <h2>Training Log</h2>
+        <p class="subtitle">Fun facts</p>
+        <p>3 workouts a week – also when travelling.</p>
+      </section>
+
+      <!-- 05 Contact (04 Sport is spread around the page, not its own section) -->
+      <section id="contact">
+        <p class="section-number">05</p>
+        <h2>Book Your Next Trip</h2>
+        <p class="subtitle">Contact</p>
+        <p>Next destination: your team?</p>
+        <ul>
+          <li><a href="mailto:TODO">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/TODO">LinkedIn</a></li>
+          <li><a href="https://github.com/iselinch">GitHub</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Iselin</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

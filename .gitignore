@@ -6,7 +6,6 @@ docs/
 # Avhengigheter og bygg
 node_modules/
 dist/
-.astro/
 
 # Miljøvariabler
 .env
