@@ -221,7 +221,7 @@ let surnameClicks = 0;
 
 nameWords.addEventListener('click', (event) => {
   const word = (event.target as HTMLElement).closest('.flap-word');
-  const wordIndex = [...nameWords.children].indexOf(word as Element);
+  const wordIndex = [...nameWords.querySelectorAll('.flap-word')].indexOf(word as Element);
 
   // Middle name (word 2): flip the title line
   if (wordIndex === 1) {

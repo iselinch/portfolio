@@ -13,8 +13,10 @@ export function splitFlap(element: HTMLElement): (newText?: string) => void {
   function build(text: string): void {
     text = text.trim().toUpperCase();
 
-    // Screen readers read the label, and skip the single letters
-    element.setAttribute('aria-label', text);
+    // Screen readers read this hidden text, and skip the single letters
+    const readableText = document.createElement('span');
+    readableText.className = 'visually-hidden';
+    readableText.textContent = text;
 
     // One group per word, so a word never breaks over two lines
     flaps = [];
@@ -33,7 +35,7 @@ export function splitFlap(element: HTMLElement): (newText?: string) => void {
       }
       return wordGroup;
     });
-    element.replaceChildren(...words);
+    element.replaceChildren(readableText, ...words);
   }
 
   build(element.textContent ?? '');
