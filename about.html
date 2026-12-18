@@ -1,43 +1,47 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="description" content="About Iselin Chantelle Holt – web developer from Norway. My route so far, training log and the sports I follow." />
-    <title>About – Iselin Chantelle Holt</title>
-  </head>
-  <body>
-    <header>
-      <!-- Initials as a small passport stamp, links back to the front page -->
-      <a class="logo stamp" href="/" aria-label="Iselin Chantelle Holt, front page">ICH</a>
-      <nav aria-label="Main">
-        <a href="/#destinations">Projects</a>
-        <a href="/#passport">Skills</a>
-        <a href="/about" aria-current="page">About</a>
-        <a href="/#contact">Contact</a>
-        <a href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
-      </nav>
-    </header>
 
-    <main>
-      <!-- Who I am, in a few sentences -->
-      <section id="about">
-        <h1>Passenger Info: About Me</h1>
-        <div class="about-wrap">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description"
+    content="About Iselin Chantelle Holt – web developer from Norway. My route so far, training log and the sports I follow." />
+  <title>About – Iselin Chantelle Holt</title>
+</head>
+
+<body>
+  <header>
+    <!-- Initials as a small passport stamp, links back to the front page -->
+    <a class="logo stamp" href="/" translate="no" aria-label="Iselin Chantelle Holt, front page">ICH</a>
+    <nav aria-label="Main">
+      <a href="/#destinations">Projects</a>
+      <a href="/#passport">Skills</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-cv" href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Who I am, in a few sentences -->
+    <section id="about">
+      <h1>Passenger Info: About Me</h1>
+      <div class="about-wrap">
         <div class="about-text">
           <p>
-            I'm Iselin, a web developer from Halden, Norway. I'm finishing my bachelor in Web Development at
+            I'm Iselin, a web developer based in Gjøvik, Norway. I'm finishing my bachelor in Web Development at
             NTNU Gjøvik in spring 2027.
           </p>
           <p>
             Before I started coding, I took a bachelor in communication, with an exchange in Brisbane and an
-            internship at the Norwegian Refugee Council. That shows in how I work: I want to understand the people
-            who use what I build, and I like explaining technical things in plain words.
+            internship at the Norwegian Refugee Council. That shows in how I work: I understand the publicity side of
+            things, and I like explaining technical things in plain words. I want to understans the people who will used what I build.
           </p>
           <p>
-            I enjoy backend work, Docker and CI pipelines the most, and I'm happy to lead a team. Outside of code I
-            lift, follow far too much sport, travel whenever I can and go on walks with my dog Harry.
+            I enjoy backend work the most, but I would love to expand my knowledge. I'm also happy to lead a team.
+            Outside of code I
+            workout, follow far too much sport, travel whenever I can and try to go on walks with my dog Harry.
           </p>
         </div>
         <!-- My photo as a polaroid. Put the image in public/photos/. -->
@@ -45,38 +49,38 @@
           <img src="/photos/me.jpg" alt="Iselin Chantelle Holt" />
           <figcaption>That's me!</figcaption>
         </figure>
-        </div>
-        </div>
-      </section>
+      </div>
+      </div>
+    </section>
 
-      <section id="route">
-        <h2>The Route So Far</h2>
+    <section id="route">
+      <h2>The Route So Far</h2>
 
-        <!-- My path so far: a made-up globe with the stops in the list.
+      <!-- My path so far: a made-up globe with the stops in the list.
              src/routeGlobe.ts draws the dots and puts the plane on its way to the next stop. -->
-        <div class="route-wrap">
-          <svg class="route-globe" viewBox="0 0 400 400" aria-hidden="true">
-            <circle class="globe-sphere" cx="200" cy="200" r="180" />
-            <g class="globe-lines">
-              <ellipse cx="200" cy="200" rx="60" ry="180" />
-              <ellipse cx="200" cy="200" rx="120" ry="180" />
-              <line x1="200" y1="20" x2="200" y2="380" />
-              <ellipse cx="200" cy="200" rx="180" ry="40" />
-              <ellipse cx="200" cy="110" rx="155" ry="28" />
-              <ellipse cx="200" cy="290" rx="155" ry="28" />
-            </g>
-            <g id="route-paths"></g>
-            <g id="route-dots"></g>
-            <text id="route-plane" class="route-plane">✈</text>
-          </svg>
+      <div class="route-wrap">
+        <svg class="route-globe" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="globe-sphere" cx="200" cy="200" r="180" />
+          <g class="globe-lines">
+            <ellipse cx="200" cy="200" rx="60" ry="180" />
+            <ellipse cx="200" cy="200" rx="120" ry="180" />
+            <line x1="200" y1="20" x2="200" y2="380" />
+            <ellipse cx="200" cy="200" rx="180" ry="40" />
+            <ellipse cx="200" cy="110" rx="155" ry="28" />
+            <ellipse cx="200" cy="290" rx="155" ry="28" />
+          </g>
+          <g id="route-paths"></g>
+          <g id="route-dots"></g>
+          <text id="route-plane" class="route-plane">✈</text>
+        </svg>
         <ol class="route">
           <li>
             <span class="route-stop">Grew up in Halden</span>
             <span class="route-note">Norway</span>
           </li>
           <li>
-            <span class="route-stop">Exchange year, Utah</span>
-            <span class="route-note">2014–2015</span>
+            <span class="route-stop">Exchange year, Utah, USA</span>
+            <span class="route-note">2014-2015</span>
           </li>
           <li>
             <span class="route-stop">Bachelor in communication</span>
@@ -88,72 +92,72 @@
           </li>
           <li>
             <span class="route-stop">Internship, Dialecta</span>
-            <span class="route-note">Communication agency</span>
+            <span class="route-note">Worked as a web developer</span>
           </li>
           <li class="route-pending">
             <span class="route-stop">Bootcamp Goa, India</span>
-            <span class="route-note">January 2027 – booked</span>
+            <span class="route-note">January 2027 - booked</span>
           </li>
           <li class="route-next">
             <span class="route-stop">Your team?</span>
             <span class="route-note">Next stop</span>
           </li>
         </ol>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="training-log">
-        <h2>Training Log</h2>
+    <section id="training-log">
+      <h2>Training Log</h2>
 
-        <!-- A page from a training notebook: a real table, so it is easy to read for everyone -->
-        <div class="logbook">
-          <table>
-            <caption>Personal bests and habits</caption>
-            <thead>
-              <tr>
-                <th scope="col">Exercise</th>
-                <th scope="col">Result</th>
-                <th scope="col">Note</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Deadlift</td>
-                <td>100 kg</td>
-                <td><span class="log-pr">PR</span></td>
-              </tr>
-              <tr>
-                <td>Squat</td>
-                <td>62.5 kg</td>
-                <td><span class="log-pr">PR</span></td>
-              </tr>
-              <tr>
-                <td>Bench press</td>
-                <td>32.5 kg</td>
-                <td><span class="log-pr">PR</span></td>
-              </tr>
-              <tr>
-                <td>Workouts</td>
-                <td>3× a week</td>
-                <td>Also when travelling</td>
-              </tr>
-              <tr>
-                <td>Walks with Harry</td>
-                <td>Daily</td>
-                <td>Training buddy, Podengo Português</td>
-              </tr>
-              <tr>
-                <td>Rugby</td>
-                <td>State Champs 2015</td>
-                <td>Former player</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <!-- A page from a training notebook: a real table, so it is easy to read for everyone -->
+      <div class="logbook">
+        <table>
+          <caption>Personal bests and habits</caption>
+          <thead>
+            <tr>
+              <th scope="col">Exercise</th>
+              <th scope="col">Result</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Deadlift</td>
+              <td>100 kg</td>
+              <td><span class="log-pr">PR</span></td>
+            </tr>
+            <tr>
+              <td>Squat</td>
+              <td>62.5 kg</td>
+              <td><span class="log-pr">PR</span></td>
+            </tr>
+            <tr>
+              <td>Bench press</td>
+              <td>32.5 kg</td>
+              <td><span class="log-pr">PR</span></td>
+            </tr>
+            <tr>
+              <td>Workouts</td>
+              <td>3× a week</td>
+              <td>Also when travelling</td>
+            </tr>
+            <tr>
+              <td>Walks with Harry</td>
+              <td>Work in progress</td>
+              <td>Cuddle buddy, Podengo Português</td>
+            </tr>
+            <tr>
+              <td>Rugby</td>
+              <td>State Champs 2015</td>
+              <td>Former player</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <!-- Sport and photos side by side, two boxes in a row -->
-      <div class="off-duty">
+    <!-- Sport and photos side by side, two boxes in a row -->
+    <div class="off-duty">
 
       <section id="entertainment">
         <h2>In-flight Entertainment: Sports</h2>
@@ -162,11 +166,16 @@
         <div class="screen">
           <p class="screen-bar">Now showing <span>Live sports</span></p>
           <ol class="channels">
-            <li><span class="channel-number">CH 01</span> <span class="channel-name">Formula 1</span> <span class="channel-info">Every race weekend</span></li>
-            <li><span class="channel-number">CH 02</span> <span class="channel-name">Ice hockey</span> <span class="channel-info">Game nights</span></li>
-            <li><span class="channel-number">CH 03</span> <span class="channel-name">Football</span> <span class="channel-info">International tournaments</span></li>
-            <li><span class="channel-number">CH 04</span> <span class="channel-name">Handball</span> <span class="channel-info">International tournaments</span></li>
-            <li><span class="channel-number">CH 05</span> <span class="channel-name">Rugby</span> <span class="channel-info">Replay: I used to play</span></li>
+            <li><span class="channel-number">CH 01</span> <span class="channel-name">Formula 1</span> <span
+                class="channel-info">L4, if you know you know</span></li>
+            <li><span class="channel-number">CH 02</span> <span class="channel-name">Gjøvik Hockey</span> <span
+                class="channel-info">Praying for promotion</span></li>
+            <li><span class="channel-number">CH 03</span> <span class="channel-name">Football</span> <span
+                class="channel-info">Take me back to the world cup</span></li>
+            <li><span class="channel-number">CH 04</span> <span class="channel-name">Handball</span> <span
+                class="channel-info">Gives me the christmas spirit</span></li>
+            <li><span class="channel-number">CH 05</span> <span class="channel-name">Rugby</span> <span
+                class="channel-info">I used to play</span></li>
           </ol>
         </div>
       </section>
@@ -178,37 +187,38 @@
         <ul class="album">
           <li>
             <a href="/photos/utah.jpg">
-              <img src="/photos/utah.jpg" alt="TODO: describe the photo" loading="lazy" />
+              <img src="/photos/utah.jpg" alt="Delicate Arch in Arches National Park, Utah" loading="lazy" />
             </a>
             <p>Utah</p>
           </li>
           <li>
             <a href="/photos/brisbane.jpg">
-              <img src="/photos/brisbane.jpg" alt="TODO: describe the photo" loading="lazy" />
+              <img src="/photos/brisbane.jpg" alt="A curious kangaroo looking into the camera" loading="lazy" />
             </a>
             <p>Brisbane</p>
           </li>
           <li>
-            <a href="/photos/kos.jpg">
-              <img src="/photos/kos.jpg" alt="TODO: describe the photo" loading="lazy" />
+            <a href="/photos/england.jpg">
+              <img src="/photos/england.jpg" alt="Big Ben in London seen from below" loading="lazy" />
             </a>
-            <p>Kos</p>
+            <p>England</p>
           </li>
           <li>
             <a href="/photos/harry.jpg">
-              <img src="/photos/harry.jpg" alt="TODO: describe the photo" loading="lazy" />
+              <img src="/photos/harry.jpg" alt="Harry, my Podengo Português, relaxing in the sun" loading="lazy" />
             </a>
             <p>Harry</p>
           </li>
         </ul>
       </section>
-      </div>
-    </main>
+    </div>
+  </main>
 
-    <footer>
-      <p>© <span id="year"></span> Iselin Chantelle Holt</p>
-    </footer>
+  <footer>
+    <p>© <span id="year"></span> Iselin Chantelle Holt</p>
+  </footer>
 
-    <script type="module" src="/src/about.ts"></script>
-  </body>
+  <script type="module" src="/src/about.ts"></script>
+</body>
+
 </html>

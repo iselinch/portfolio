@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="This page does not exist. Find your way back to Iselin Chantelle Holt's portfolio." />
+    <title>Flight cancelled (404) – Iselin Chantelle Holt</title>
+  </head>
+  <body>
+    <header>
+      <!-- Initials as a small passport stamp, links back to the front page -->
+      <a class="logo stamp" href="/" translate="no" aria-label="Iselin Chantelle Holt, front page">ICH</a>
+      <nav aria-label="Main">
+        <a href="/#destinations">Projects</a>
+        <a href="/#passport">Skills</a>
+        <a href="/about">About</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-cv" href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 404 page: the departure board from the front page, but the flight is cancelled.
+           src/notFound.ts runs the board, the luggage tag and Harry. -->
+      <section id="departures" class="lost-page">
+        <div class="lost-main">
+        <!-- translate="no": browsers that auto-translate would break the flipping letters -->
+        <div class="board" translate="no">
+          <p class="board-label">Departures</p>
+          <h1 class="split-flap">404</h1>
+          <p class="split-flap subtitle">Flight cancelled</p>
+        </div>
+
+        <p class="lost-text">
+          This page has left the terminal. But since you made it all the way here, you might as well hire me.
+        </p>
+
+        <div class="lost-actions">
+          <a class="ticket" href="/">
+            <span class="ticket-label"><span class="status-light"></span>Rebooked</span>
+            <span class="ticket-text">Back to departures →</span>
+          </a>
+          <a class="lost-link" href="/#contact">Book me instead →</a>
+        </div>
+        </div>
+
+        <div class="lost-and-found">
+        <!-- Joke departures, styled like the board in an airport -->
+        <table class="joke-board">
+          <caption>Other departures</caption>
+          <thead>
+            <tr>
+              <th scope="col">Destination</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>localhost</td>
+              <td>Delayed</td>
+            </tr>
+            <tr>
+              <td>undefined</td>
+              <td>Cancelled</td>
+            </tr>
+            <tr>
+              <td>Production</td>
+              <td class="status-alert">On fire</td>
+            </tr>
+            <tr>
+              <td>Goa, India</td>
+              <td class="status-ok">Boarding soon</td>
+            </tr>
+            <tr>
+              <td>Your team</td>
+              <td class="status-ok">On time</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Lost luggage tag with the address the visitor tried to open -->
+        <div class="luggage-tag">
+          <p class="tag-title">Lost luggage</p>
+          <p class="tag-label">Item</p>
+          <p class="tag-path" id="lost-path">/this-page</p>
+          <span class="stamp tag-stamp">Not found</span>
+        </div>
+        </div>
+
+        <!-- Easter egg: click Harry -->
+        <div class="harry-corner">
+          <p class="harry-bubble" aria-live="polite">Harry ate this page.</p>
+          <button type="button" class="harry" aria-label="Pet Harry">
+            <!-- Harry, a Podengo Português, drawn in SVG. The tail is its own part so it can wag. -->
+            <svg viewBox="0 0 64 56" aria-hidden="true">
+              <path class="harry-tail" d="M47 28 Q57 23 57 10" fill="none" stroke="#c98b4f" stroke-width="4" stroke-linecap="round" />
+              <rect x="26" y="33" width="4.5" height="17" rx="2" fill="#b8783f" />
+              <rect x="42" y="33" width="4.5" height="17" rx="2" fill="#b8783f" />
+              <ellipse cx="37" cy="30" rx="14" ry="8" fill="#d9a066" />
+              <rect x="31" y="33" width="4.5" height="17" rx="2" fill="#d9a066" />
+              <rect x="46" y="32" width="4.5" height="18" rx="2" fill="#d9a066" />
+              <path d="M19 22 L28 24 L27 33 L20 29 Z" fill="#d9a066" />
+              <polygon points="14,15 16,1 22,13" fill="#d9a066" />
+              <polygon points="16,13 17,5 20,12" fill="#f0c9a0" />
+              <polygon points="19,14 25,2 26,16" fill="#d9a066" />
+              <polygon points="21,14 24.5,6 25,15" fill="#f0c9a0" />
+              <circle cx="19" cy="20" r="7.5" fill="#d9a066" />
+              <ellipse cx="11" cy="23" rx="6.5" ry="4" fill="#d9a066" />
+              <circle cx="5.5" cy="22" r="1.9" fill="#2d2322" />
+              <circle cx="16.5" cy="18.5" r="1.4" fill="#2d2322" />
+              <path d="M20 26.5 L27 28.5" stroke="#e8743b" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Iselin Chantelle Holt</p>
+    </footer>
+
+    <script type="module" src="/src/notFound.ts"></script>
+  </body>
+</html>

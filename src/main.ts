@@ -2,7 +2,7 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
-import { projects, type Category, type Project } from './projects';
+import { projects, type Category, type Project, type Screenshot } from './projects';
 import { splitFlap } from './splitFlap';
 import { destinations } from './destinations';
 import { createPassport } from './passport';
@@ -19,31 +19,128 @@ const tripDetail = document.querySelector<HTMLElement>('#trip-detail')!;
 
 // Fills the boarding card with one project. textContent (not innerHTML) keeps the text safe.
 function showTrip(project: Project): void {
-  const title = document.createElement('h3');
-  title.textContent = project.title;
-
-  const meta = document.createElement('p');
-  meta.textContent = `${project.category} · ${project.year}`;
-
-  const route = document.createElement('p');
-  route.textContent = `From: ${project.from} → To: ${project.to}`;
-
-  const crew = document.createElement('p');
-  crew.textContent = `Crew: ${project.crew}`;
-
-  const baggage = document.createElement('p');
-  baggage.textContent = `Baggage: ${project.baggage.join(', ')}`;
+  // Top strip, like the header on a real boarding pass
+  const top = document.createElement('p');
+  top.className = 'card-top';
+  top.textContent = `Boarding pass · ${project.category} · ${project.year}`;
 
   const stamp = document.createElement('span');
   stamp.className = 'stamp stamp-large';
-  stamp.textContent = `${project.stamp} ${project.year}`;
+  stamp.textContent = String(project.year);
   stamp.setAttribute('aria-hidden', 'true');
 
-  tripDetail.replaceChildren(stamp, title, meta, route, crew, baggage);
+  const title = document.createElement('h3');
+  title.textContent = project.title;
 
-  // Gate: only show the links that exist
-  if (project.liveUrl) tripDetail.append(createLink('Live site', project.liveUrl));
-  if (project.repoUrl) tripDetail.append(createLink('GitHub', project.repoUrl));
+  // From (the problem) ✈ To (the solution)
+  const route = document.createElement('div');
+  route.className = 'card-route';
+  const plane = document.createElement('span');
+  plane.className = 'card-plane';
+  plane.textContent = '✈';
+  plane.setAttribute('aria-hidden', 'true');
+  route.append(createField('From · the problem', project.from), plane, createField('To · the solution', project.to));
+
+  const crew = createField('Crew', project.crew);
+
+  // Baggage: the technologies, as small tags
+  const baggageLabel = document.createElement('p');
+  baggageLabel.className = 'card-label';
+  baggageLabel.textContent = 'Baggage';
+  const baggage = document.createElement('ul');
+  baggage.className = 'visa-list';
+  for (const technology of project.baggage) {
+    const item = document.createElement('li');
+    item.textContent = technology;
+    baggage.append(item);
+  }
+
+  // Gates: only show the links that exist
+  const gates = document.createElement('div');
+  gates.className = 'card-gates';
+  if (project.liveUrl) gates.append(createLink('Live site ↗', project.liveUrl));
+  if (project.repoUrl) gates.append(createLink('GitHub ↗', project.repoUrl));
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  body.append(stamp, title, route);
+  // The screenshots come right after the explanation, before crew and baggage
+  if (project.images) body.append(createCarousel(project.images));
+  body.append(crew, baggageLabel, baggage, gates);
+
+  tripDetail.replaceChildren(top);
+
+
+  tripDetail.append(body);
+}
+
+// The screenshots, one at a time, with ← and → buttons and a "1 / 3" counter
+function createCarousel(images: Screenshot[]): HTMLElement {
+  const carousel = document.createElement('figure');
+  carousel.className = 'card-carousel';
+
+  const image = document.createElement('img');
+  image.className = 'card-image';
+
+  const caption = document.createElement('figcaption');
+  caption.className = 'card-caption';
+
+  const captionText = document.createElement('span');
+
+  const previous = document.createElement('button');
+  previous.type = 'button';
+  previous.textContent = '←';
+  previous.setAttribute('aria-label', 'Previous screenshot');
+
+  const count = document.createElement('span');
+  count.className = 'card-count';
+
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.textContent = '→';
+  next.setAttribute('aria-label', 'Next screenshot');
+
+  const controls = document.createElement('div');
+  controls.className = 'card-controls';
+  controls.append(previous, count, next);
+
+  caption.append(captionText);
+  // With only one screenshot there is nothing to flip through, so no buttons
+  if (images.length > 1) caption.append(controls);
+  carousel.append(image, caption);
+
+  let current = 0;
+
+  function show(index: number): void {
+    current = index;
+    image.src = images[index].src;
+    image.alt = images[index].alt;
+    captionText.textContent = images[index].caption;
+    count.textContent = `${index + 1} / ${images.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === images.length - 1;
+  }
+
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+
+  show(0);
+  return carousel;
+}
+
+// A small label with a text under it, like the fields on a boarding pass
+function createField(label: string, text: string): HTMLDivElement {
+  const labelElement = document.createElement('p');
+  labelElement.className = 'card-label';
+  labelElement.textContent = label;
+
+  const textElement = document.createElement('p');
+  textElement.className = 'card-value';
+  textElement.textContent = text;
+
+  const field = document.createElement('div');
+  field.append(labelElement, textElement);
+  return field;
 }
 
 function createLink(text: string, href: string): HTMLAnchorElement {
@@ -91,8 +188,8 @@ boardObserver.observe(document.querySelector('.board')!);
 document.querySelector('#year')!.textContent = String(new Date().getFullYear());
 
 
-// Passport: the countries go on the stamp pages, 7 stamps per page
-const STAMPS_PER_PAGE = 7;
+// Passport: the countries go on the stamp pages, 8 stamps per page
+const STAMPS_PER_PAGE = 8;
 document.querySelectorAll<HTMLElement>('.stamp-page').forEach((page, pageIndex) => {
   const heading = document.createElement('p');
   heading.className = 'page-heading';

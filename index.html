@@ -10,20 +10,21 @@
   <body>
     <header>
       <!-- Initials as a small passport stamp, links back to the front page -->
-      <a class="logo stamp" href="/" aria-label="Iselin Chantelle Holt, front page">ICH</a>
+      <a class="logo stamp" href="/" translate="no" aria-label="Iselin Chantelle Holt, front page">ICH</a>
       <nav aria-label="Main">
         <a href="/#destinations">Projects</a>
         <a href="/#passport">Skills</a>
         <a href="/about">About</a>
         <a href="/#contact">Contact</a>
-        <a href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
+        <a class="nav-cv" href="/cv-iselin-chantelle-holt.pdf" download>CV ↓</a>
       </nav>
     </header>
 
     <main>
       <!-- 00 Hero: a departure board. src/splitFlap.ts turns the text into flipping letters. -->
       <section id="departures">
-        <div class="board">
+        <!-- translate="no": browsers that auto-translate would break the flipping letters -->
+        <div class="board" translate="no">
           <p class="board-label">Arrivals</p>
           <h1 class="split-flap">Iselin Chantelle Holt</h1>
           <p class="split-flap subtitle">Web Developer</p>
@@ -80,7 +81,8 @@
               <div class="passport-page" id="holder">
                 <p class="page-heading">Holder</p>
                 <div class="holder">
-                  <span class="holder-photo" aria-hidden="true">ICH</span>
+                  <!-- github.com/<username>.png always gives the newest GitHub profile picture -->
+                  <img class="holder-photo" src="https://github.com/iselinch.png?size=200" alt="Iselin Chantelle Holt" />
                   <dl class="holder-data">
                     <dt>Surname</dt>
                     <dd>Holt</dd>
@@ -122,6 +124,7 @@
                     <li>SQLite</li>
                     <li>PHP</li>
                     <li>MQTT</li>
+                    <li>Python</li>
                   </ul>
                 </div>
               </div>
@@ -137,9 +140,14 @@
                     <li>GitHub Actions</li>
                     <li>Docker</li>
                     <li>Vercel</li>
+                    <li>Render</li>
                     <li>WordPress</li>
                     <li>Sanity</li>
                     <li>Bash</li>
+                    <li>Figma</li>
+                    <li>Photoshop</li>
+                    <li>Premiere Pro</li>
+                    <li>Illustrator</li>
                   </ul>
                 </div>
               </div>

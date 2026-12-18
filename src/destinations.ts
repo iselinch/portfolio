@@ -13,6 +13,7 @@ export const destinations: Destination[] = [
   { code: 'DEU', name: 'Germany' },
   { code: 'POL', name: 'Poland' },
   { code: 'BLR', name: 'Belarus' },
+  { code: 'BUL', name: 'Bulgaria'},
   { code: 'GBR', name: 'England' },
   { code: 'FRA', name: 'France' },
   { code: 'ITA', name: 'Italy' },

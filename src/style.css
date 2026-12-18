@@ -112,6 +112,22 @@ header nav a[aria-current='page'] {
   }
 }
 
+/* Very small phones: smaller links, and the CV link is hidden here (it is also in Contact) */
+@media (max-width: 24rem) {
+  header nav {
+    gap: 0.5rem;
+  }
+
+  header nav a {
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+
+  header nav .nav-cv {
+    display: none;
+  }
+}
+
 /* Logo uses the stamp style, but on the dark background */
 header .logo {
   min-width: 0;
@@ -394,10 +410,158 @@ p.split-flap {
   font-weight: bold;
 }
 
+/* The project card: a boarding pass with a top strip, an optional screenshot and labelled fields */
 .boarding-card {
+  overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+.card-top {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.card-carousel {
+  margin: 1.25rem 0;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+}
+
+.card-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.card-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+}
+
+.card-controls button {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--color-dark);
+  cursor: pointer;
+}
+
+.card-controls button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.card-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.card-body {
   padding: 1.5rem;
+}
+
+.card-body h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+}
+
+.card-label {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.card-value {
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+}
+
+/* From ✈ To: two columns with the plane between them */
+.card-route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--color-line);
+  border-radius: 0.5rem;
+}
+
+.card-route .card-value {
+  margin: 0;
+  font-weight: bold;
+}
+
+.card-plane {
+  align-self: center;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+/* Small screens: From on top, To below, and the plane points down */
+@media (max-width: 40rem) {
+  .card-route {
+    grid-template-columns: 1fr;
+  }
+
+  .card-plane {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
+.card-body .visa-list {
+  margin-bottom: 1.5rem;
+}
+
+.card-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-gates a {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--color-dark);
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.card-gates a:hover {
+  background: var(--color-accent);
 }
 
 
@@ -515,7 +679,7 @@ p.split-flap {
 /* Text on the left, my photo on the right. On small screens the photo goes on top. */
 .about-wrap {
   display: grid;
-  grid-template-columns: 1fr 16rem;
+  grid-template-columns: 1fr 20rem;
   gap: 3rem;
   align-items: center;
 }
@@ -528,7 +692,7 @@ p.split-flap {
 
   .about-photo {
     order: -1;
-    max-width: 14rem;
+    max-width: 18rem;
     margin-top: 1rem;
   }
 }
@@ -707,14 +871,11 @@ p.split-flap {
 }
 
 .holder-photo {
-  display: grid;
-  place-items: center;
+  width: 100%;
   height: 6.5rem;
+  object-fit: cover; /* fill the box without stretching the picture */
   border-radius: 0.3rem;
   background: var(--color-dark);
-  color: var(--color-accent-light);
-  font-family: var(--font-mono);
-  font-weight: bold;
 }
 
 .holder-data {
@@ -885,7 +1046,7 @@ p.split-flap {
 /* Sport and photos: two columns that stack on small screens */
 .off-duty {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
   gap: 0 2.5rem;
 }
 
@@ -949,10 +1110,29 @@ p.split-flap {
   font-weight: bold;
 }
 
+/* Small phones: less padding and smaller text, so the table fits without sideways scrolling */
+@media (max-width: 30rem) {
+  .logbook {
+    padding: 1rem;
+  }
+
+  .logbook table {
+    font-size: 0.85rem;
+  }
+
+  .logbook th,
+  .logbook td {
+    padding-right: 0.5rem;
+  }
+
+  .logbook caption {
+    letter-spacing: 0.05em;
+  }
+}
+
 /* Results in the board font */
 .logbook td:nth-child(2) {
   font-family: var(--font-mono);
-  white-space: nowrap;
 }
 
 .log-pr {
@@ -1106,7 +1286,7 @@ p.split-flap {
 
 .pass-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
   gap: 1rem;
   margin: 0 0 1.5rem;
 }
@@ -1243,6 +1423,231 @@ p.split-flap {
   .pass-stub::after {
     left: auto;
     right: -0.75rem;
+  }
+}
+
+/* 404 page */
+.lost-text {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-surface);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+/* Dark red light on the orange ticket */
+#departures .lost-actions .status-light {
+  background: var(--color-accent);
+}
+
+.lost-link {
+  margin-top: 2.5rem;
+  color: var(--color-accent-light);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Everything on one dark screen: board and text on the left, joke board and luggage tag on the right */
+#departures.lost-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-content: center;
+  gap: 3rem;
+}
+
+.lost-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lost-and-found {
+  display: grid;
+  gap: 2rem;
+}
+
+.joke-board {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1c1615; /* same as the departure board */
+  color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.joke-board caption {
+  padding-bottom: 0.75rem;
+  color: var(--color-line);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-align: left;
+}
+
+.joke-board th,
+.joke-board td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--color-text-muted);
+  text-align: left;
+}
+
+.joke-board th {
+  color: var(--color-line);
+  font-size: 0.7rem;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+}
+
+.joke-board td:last-child {
+  color: var(--color-accent-light);
+}
+
+.joke-board .status-alert {
+  animation: blink 1s steps(2) infinite;
+}
+
+.joke-board td.status-ok {
+  color: var(--color-bg);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A paper luggage tag with a hole for the string */
+.luggage-tag {
+  position: relative;
+  justify-self: center;
+  box-sizing: border-box;
+  width: min(16rem, 100%);
+  padding: 2.5rem 1.5rem 1.5rem;
+  background: var(--color-surface);
+  color: var(--color-dark);
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem 0.5rem 2rem 2rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(45, 35, 34, 0.15);
+  transform: rotate(4deg);
+}
+
+.luggage-tag::before {
+  content: '';
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: -0.45rem;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.tag-title,
+.tag-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.tag-title {
+  margin-bottom: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.tag-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.tag-path {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.tag-stamp {
+  font-size: 0.9rem;
+  padding: 0.2rem 0.6rem;
+  transform: rotate(-8deg);
+}
+
+/* Harry in the bottom corner */
+.harry-corner {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+/* On phones Harry sits at the bottom of the page instead, so he does not cover the text */
+@media (max-width: 45rem) {
+  .harry-corner {
+    position: static;
+    justify-self: end;
+  }
+}
+
+.harry-bubble {
+  margin: 0 0 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem 0.75rem 0 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-dark);
+  box-shadow: 0 0.25rem 0.75rem rgba(45, 35, 34, 0.2);
+  font-size: 0.85rem;
+}
+
+.harry {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.harry svg {
+  display: block;
+  width: 4.5rem;
+}
+
+/* The tail turns around its base, where it meets the body */
+.harry-tail {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+
+.harry.is-wagging .harry-tail {
+  animation: wag 0.12s ease-in-out 6 alternate;
+}
+
+@keyframes wag {
+  from {
+    transform: rotate(-15deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joke-board .status-alert,
+  .harry.is-wagging .harry-tail {
+    animation: none;
   }
 }
 
