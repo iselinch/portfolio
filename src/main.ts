@@ -6,6 +6,7 @@ import { projects, type Category, type Project, type Screenshot } from './projec
 import { splitFlap } from './splitFlap';
 import { destinations } from './destinations';
 import { createPassport } from './passport';
+import { showConsoleGreeting } from './consoleGreeting';
 
 // Three-letter text for each category stamp
 const stampLabels: Record<Category, string> = {
@@ -211,6 +212,33 @@ const boardObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) playBoard.forEach((play) => play());
 });
 boardObserver.observe(document.querySelector('.board')!);
+
+// Easter eggs on the board. Clicking a word in the name: the click lands on its .flap-word.
+const [playName, playTitle] = playBoard;
+const nameWords = document.querySelector<HTMLElement>('.board h1')!;
+const SHOW_EGG_MS = 4000; // how long the easter egg stays before it flips back
+let surnameClicks = 0;
+
+nameWords.addEventListener('click', (event) => {
+  const word = (event.target as HTMLElement).closest('.flap-word');
+  const wordIndex = [...nameWords.children].indexOf(word as Element);
+
+  // Middle name (word 2): flip the title line
+  if (wordIndex === 1) {
+    playTitle('Not French btw');
+    setTimeout(() => playTitle('Web Developer'), SHOW_EGG_MS);
+  }
+
+  // Surname (word 3), clicked 5 times: flip it to 2021
+  if (wordIndex === 2) {
+    surnameClicks++;
+    if (surnameClicks === 5) {
+      surnameClicks = 0;
+      playName('Iselin Chantelle 2021');
+      setTimeout(() => playName('Iselin Chantelle Holt'), SHOW_EGG_MS);
+    }
+  }
+});
 document.querySelector('#year')!.textContent = String(new Date().getFullYear());
 
 
@@ -238,3 +266,5 @@ document.querySelectorAll<HTMLElement>('.stamp-page').forEach((page, pageIndex) 
 });
 
 createPassport(document.querySelector('.passport-wrap')!);
+
+showConsoleGreeting();

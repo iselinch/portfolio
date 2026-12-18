@@ -5,34 +5,50 @@ const CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const FLIP_SPEED_MS = 60; // time between each flip
 
 // Builds the letter tiles and returns a function that plays the animation.
-export function splitFlap(element: HTMLElement): () => void {
-  const text = element.textContent?.trim().toUpperCase() ?? '';
+// play() flips every letter again. play('New text') flips only the letters that change.
+export function splitFlap(element: HTMLElement): (newText?: string) => void {
+  let flaps: HTMLSpanElement[] = [];
 
-  // Screen readers read the label, and skip the single letters
-  element.setAttribute('aria-label', text);
+  // Makes one tile per letter, and puts them in the element
+  function build(text: string): void {
+    text = text.trim().toUpperCase();
 
-  // One group per word, so a word never breaks over two lines
-  const flaps: HTMLSpanElement[] = [];
-  const words = text.split(' ').map((word) => {
-    const wordGroup = document.createElement('span');
-    wordGroup.className = 'flap-word';
-    wordGroup.setAttribute('aria-hidden', 'true');
+    // Screen readers read the label, and skip the single letters
+    element.setAttribute('aria-label', text);
 
-    for (const char of word) {
-      const flap = document.createElement('span');
-      flap.className = 'flap';
-      flap.textContent = char;
-      flap.dataset.char = char; // remember the right letter
-      wordGroup.append(flap);
-      flaps.push(flap);
-    }
-    return wordGroup;
-  });
-  element.replaceChildren(...words);
+    // One group per word, so a word never breaks over two lines
+    flaps = [];
+    const words = text.split(' ').map((word) => {
+      const wordGroup = document.createElement('span');
+      wordGroup.className = 'flap-word';
+      wordGroup.setAttribute('aria-hidden', 'true');
+
+      for (const char of word) {
+        const flap = document.createElement('span');
+        flap.className = 'flap';
+        flap.textContent = char;
+        flap.dataset.char = char; // remember the right letter
+        wordGroup.append(flap);
+        flaps.push(flap);
+      }
+      return wordGroup;
+    });
+    element.replaceChildren(...words);
+  }
+
+  build(element.textContent ?? '');
 
   let timers: number[] = [];
 
-  return function play(): void {
+  return function play(newText?: string): void {
+    // Which tiles should flip: all of them, or only the ones that get a new letter
+    let flapsToFlip = flaps;
+    if (newText) {
+      const oldChars = flaps.map((flap) => flap.dataset.char);
+      build(newText);
+      flapsToFlip = flaps.filter((flap, index) => flap.dataset.char !== oldChars[index]);
+    }
+
     // Respect users who have turned off animations in their system settings
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -40,7 +56,7 @@ export function splitFlap(element: HTMLElement): () => void {
     timers.forEach(clearInterval);
     timers = [];
 
-    flaps.forEach((flap, index) => {
+    flapsToFlip.forEach((flap, index) => {
       const finalChar = flap.dataset.char ?? '';
 
       // Letters further to the right flip a little longer, so the word settles from left to right

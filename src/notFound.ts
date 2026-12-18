@@ -3,6 +3,7 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
 import { splitFlap } from './splitFlap';
+import { showConsoleGreeting } from './consoleGreeting';
 
 document.querySelector('#year')!.textContent = String(new Date().getFullYear());
 
@@ -26,8 +27,4 @@ harry.addEventListener('click', () => {
 });
 harry.addEventListener('animationend', () => harry.classList.remove('is-wagging'));
 
-// A hello for developers who open the console
-console.log(
-  '%c✈  Snooping around in DevTools? Let\'s talk: https://iselinchantelle.no/#contact',
-  'color: #e8743b; font-family: monospace; font-size: 14px;',
-);
+showConsoleGreeting();
