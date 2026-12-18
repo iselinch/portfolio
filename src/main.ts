@@ -79,8 +79,8 @@ function createCarousel(images: Screenshot[]): HTMLElement {
   const carousel = document.createElement('figure');
   carousel.className = 'card-carousel';
 
-  const image = document.createElement('img');
-  image.className = 'card-image';
+  // The picture or video that is shown now. show() swaps it for the next one.
+  let media = createMedia(images[0]);
 
   const caption = document.createElement('figcaption');
   caption.className = 'card-caption';
@@ -107,14 +107,15 @@ function createCarousel(images: Screenshot[]): HTMLElement {
   caption.append(captionText);
   // With only one screenshot there is nothing to flip through, so no buttons
   if (images.length > 1) caption.append(controls);
-  carousel.append(image, caption);
+  carousel.append(media, caption);
 
   let current = 0;
 
   function show(index: number): void {
     current = index;
-    image.src = images[index].src;
-    image.alt = images[index].alt;
+    const newMedia = createMedia(images[index]);
+    media.replaceWith(newMedia);
+    media = newMedia;
     captionText.textContent = images[index].caption;
     count.textContent = `${index + 1} / ${images.length}`;
     previous.disabled = index === 0;
@@ -126,6 +127,28 @@ function createCarousel(images: Screenshot[]): HTMLElement {
 
   show(0);
   return carousel;
+}
+
+// A screenshot becomes an <img>. A short screen recording (.mp4) becomes a <video>:
+// a video is much smaller than a GIF, so the page loads less data. It only plays when the visitor presses play.
+function createMedia(screenshot: Screenshot): HTMLImageElement | HTMLVideoElement {
+  if (!screenshot.src.endsWith('.mp4')) {
+    const image = document.createElement('img');
+    image.className = 'card-image';
+    image.src = screenshot.src;
+    image.alt = screenshot.alt;
+    return image;
+  }
+
+  const video = document.createElement('video');
+  video.className = 'card-image';
+  video.src = screenshot.src;
+  if (screenshot.poster) video.poster = screenshot.poster; // still image shown before it starts
+  video.setAttribute('aria-label', screenshot.alt);
+  video.controls = true; // the visitor starts and stops the video
+  video.loop = true;
+  video.playsInline = true; // play inside the page on iPhone, not in fullscreen
+  return video;
 }
 
 // A small label with a text under it, like the fields on a boarding pass
@@ -147,6 +170,9 @@ function createLink(text: string, href: string): HTMLAnchorElement {
   const link = document.createElement('a');
   link.textContent = text;
   link.href = href;
+  // Open in a new tab. rel="noopener" stops the new page from reaching back to this one.
+  link.target = '_blank';
+  link.rel = 'noopener';
   return link;
 }
 

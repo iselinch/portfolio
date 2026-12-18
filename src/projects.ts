@@ -5,9 +5,10 @@
 export type Category = 'school' | 'volunteer' | 'personal';
 
 export interface Screenshot {
-  src: string; // for example '/projects/poker-dice-table.webp'
+  src: string; // an image, or a short .mp4 screen recording (plays like a GIF)
   alt: string; // short description of the screenshot, for screen readers
   caption: string; // short text shown under the screenshot
+  poster?: string; // for a video: the still image shown before it starts
 }
 
 export interface Project {
@@ -60,6 +61,19 @@ export const projects: Project[] = [
     crew: 'Team of 5 (3 web developers, 2 interaction designers) – I built the backend, made smaller frontend fixes and took part in ideation',
     baggage: ['ESP32', 'MQTT', 'Node.js', 'Express', 'SQLite', 'React Native', 'Expo', 'Figjam'],
     repoUrl: 'https://github.com/iselinch/ruff-rest',
+    images: [
+      {
+        src: '/projects/ruff-rest-session.mp4',
+        poster: '/projects/ruff-rest-session-poster.webp',
+        alt: 'The Ruff Rest app during a training session: a graph shows when the dog is calm and when it is restless',
+        caption: 'A training session in the app (sped up)',
+      },
+      {
+        src: '/projects/ruff-rest-live.webp',
+        alt: 'Live view showing the dog as restless, with a movement graph for the last 5 minutes',
+        caption: 'Live view of the movement data',
+      },
+    ],
   },
   {
     title: 'HCAI Lab',

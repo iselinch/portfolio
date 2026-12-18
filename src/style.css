@@ -440,6 +440,9 @@ p.split-flap {
 .card-image {
   display: block;
   width: 100%;
+  /* Tall phone screenshots are shrunk to fit, so the card does not get too long */
+  max-height: 32rem;
+  object-fit: contain;
 }
 
 .card-caption {
