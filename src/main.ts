@@ -2,11 +2,15 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { projects, type Category, type Project, type Screenshot } from './projects';
 import { splitFlap } from './splitFlap';
 import { destinations } from './destinations';
 import { createPassport } from './passport';
 import { showConsoleGreeting } from './consoleGreeting';
+
+// Vercel Web Analytics: counts visits, without cookies
+inject();
 
 // Three-letter text for each category stamp
 const stampLabels: Record<Category, string> = {

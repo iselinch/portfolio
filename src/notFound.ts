@@ -2,8 +2,12 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { splitFlap } from './splitFlap';
 import { showConsoleGreeting } from './consoleGreeting';
+
+// Vercel Web Analytics: counts visits, without cookies
+inject();
 
 document.querySelector('#year')!.textContent = String(new Date().getFullYear());
 
